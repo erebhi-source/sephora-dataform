@@ -1,11 +1,11 @@
 config {
-  type: "table",
-  schema: "sephora_dwh",
-  description: "Magasins enrichis avec indicateurs de ventes",
-  assertions: {
-    uniqueKey: ["id"],
-    nonNull: ["id", "nom"]
-  }
+    type: "table",
+    schema: "sephora_dwh",
+    description: "Magasins enrichis avec indicateurs de ventes",
+    assertions: {
+        uniqueKey: ["id"],
+        nonNull: ["id", "nom"]
+    }
 }
 
 SELECT
@@ -17,9 +17,12 @@ SELECT
   COUNT(v.id) AS nb_ventes,
   COALESCE(SUM(v.montant_total), 0) AS ca_total,
   MAX(v.date_vente) AS derniere_vente
-FROM ${ref("raw_stores")} s
-LEFT JOIN ${ref("raw_sales")} v
-  ON v.store_id = s.id
+FROM
+ `mindful-hull-493209-d2.sephora_raw.raw_stores` s
+LEFT JOIN
+ `mindful-hull-493209-d2.sephora_raw.raw_sales` v
+ON
+  v.store_id = s.id
 GROUP BY
   s.id,
   s.nom,

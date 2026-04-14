@@ -11,4 +11,4 @@ config {
 SELECT
   *
 FROM
-  ${ref('materials')}
+  `mindful-hull-493209-d2.sephora_raw.materials`

@@ -11,4 +11,4 @@ config {
 SELECT
   *
 FROM
-  ${ref('sales')}
+  `mindful-hull-493209-d2.sephora_raw.sales`
