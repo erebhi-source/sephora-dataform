@@ -1,0 +1,41 @@
+config { 
+
+  type: "table", 
+
+  schema: "sephora_dwh", 
+
+  description: "Produits enrichis avec marque et matières", 
+
+  assertions: { 
+
+    uniqueKey: ["id"], 
+
+    nonNull: ["id", "nom", "brand_id"] 
+
+  } 
+
+} 
+
+ 
+
+SELECT 
+
+    p.id, p.nom, p.categorie, p.sous_categorie, p.prix, 
+
+    p.date_lancement, p.is_vegan, p.is_bio, 
+
+    b.nom AS brand_nom, b.groupe AS brand_groupe, 
+
+    b.categorie AS brand_categorie, 
+
+    COUNT(m.id) AS nb_composants, 
+
+    COUNTIF(m.certification = 'bio') AS nb_composants_bio 
+
+FROM ${ref('raw_products')} p 
+
+LEFT JOIN ${ref('raw_brands')} b ON p.brand_id = b.id 
+
+LEFT JOIN ${ref('raw_materials')} m ON m.product_id = p.id 
+
+GROUP BY 1,2,3,4,5,6,7,8,9,10,11 
