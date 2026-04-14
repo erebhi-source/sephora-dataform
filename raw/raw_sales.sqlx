@@ -1,0 +1,14 @@
+config {
+
+    type: "table",
+
+    schema: "sephora_raw",
+
+    description: "Table brute des sales Sephora"
+
+}
+
+SELECT
+  *
+FROM
+  `${ref('sales')}`
