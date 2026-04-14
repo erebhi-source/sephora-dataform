@@ -11,4 +11,4 @@ config {
 SELECT
   *
 FROM
-  `${ref('stores')}`
+  ${ref('stores')}
