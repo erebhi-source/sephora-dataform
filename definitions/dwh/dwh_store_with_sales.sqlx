@@ -1,0 +1,26 @@
+config {
+  type: "table",
+  schema: "sephora_dwh_ER",
+  description: "Magasins enrichis avec chiffre d'affaires total, nombre de ventes et date de dernière vente",
+  assertions: {
+    uniqueKey: ["id"],
+    nonNull: ["id"]
+  }
+}
+
+SELECT
+  s.id,
+  s.nom,
+  s.pays,
+  s.region,
+  COUNT(sa.id) AS nb_ventes,
+  COALESCE(SUM(sa.CA_HT + sa.CA_TTC), 0) AS ca_total,
+  MAX(sa.date) AS derniere_vente
+FROM ${ref("raw_stores")} s
+LEFT JOIN ${ref("raw_sales")} sa
+  ON sa.store_id = s.id
+GROUP BY  
+ s.id,
+  s.nom,
+  s.pays,
+  s.region

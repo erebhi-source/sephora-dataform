@@ -1,0 +1,35 @@
+config { 
+
+  type: "table", 
+
+  schema: "sephora_dm_ER", 
+
+  description: "Performance par magasin : CA, ranking, évolution" 
+
+} 
+
+ 
+
+WITH store_ca AS ( 
+
+    SELECT s.id, s.nom, s.pays, s.region, 
+
+           SUM(sa.CA_TTC) AS ca_total, 
+
+           COUNT(sa.id) AS nb_ventes 
+
+    FROM ${ref('raw_stores')} s 
+
+    LEFT JOIN ${ref('raw_sales')} sa ON sa.store_id = s.id 
+
+    GROUP BY 1,2,3,4 
+
+) 
+
+SELECT *, 
+
+    ROW_NUMBER() OVER (ORDER BY ca_total DESC) AS rang_global, 
+
+    ROW_NUMBER() OVER (PARTITION BY pays ORDER BY ca_total DESC) AS rang_pays 
+
+FROM store_ca 
