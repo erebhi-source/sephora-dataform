@@ -1,0 +1,24 @@
+config {
+  type: "table",
+  schema: "sephora_dm_ER", 
+  description: "Indicateurs catalogue par catégorie et sous-catégorie",
+  tags: ["datamart", "catalogue", "categories"],
+  assertions: {
+    nonNull: ["categorie", "sous_categorie"]
+  }
+}
+
+SELECT
+  categorie,
+  sous_categorie,
+  COUNT(DISTINCT id) AS nb_produits,
+  ROUND(AVG(prix), 2) AS prix_moyen,
+  MIN(prix) AS prix_min,
+  MAX(prix) AS prix_max
+FROM ${ref("dwh_product_enriched")}
+GROUP BY
+  categorie,
+  sous_categorie
+ORDER BY
+  categorie,
+  sous_categorie

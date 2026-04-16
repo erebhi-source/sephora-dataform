@@ -1,0 +1,16 @@
+config {
+  type: "view",
+  schema: "sephora_exposition_ER",
+  description: "Top 20 magasins par chiffre d'affaires"
+}
+
+SELECT
+ id,
+  nom,
+  pays,
+  region,
+  nb_ventes,
+  ca_total,
+  derniere_vente
+FROM ${ref("dwh_store_with_sales")}
+

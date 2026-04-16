@@ -1,0 +1,9 @@
+config {
+  type: "incremental",
+  schema: "sephora_dwh_ER",
+  uniqueKey: ["id"]
+}
+
+SELECT * FROM ${ref('raw_sales')} 
+
+${when(incremental(), `WHERE date > (SELECT MAX(date) FROM ${self()})`)} 

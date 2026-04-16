@@ -1,0 +1,23 @@
+config {
+  type: "view",
+  schema: "sephora_exposition_ER",
+ description: "Produits certifiés bio uniquement"
+}
+
+SELECT
+  id,
+  nom,
+  categorie,
+  sous_categorie,
+  prix,
+  date_lancement,
+  is_vegan,
+  is_bio,
+  brand_nom,
+  brand_groupe,
+  brand_categorie,
+  nb_composants,
+  nb_composants_bio
+FROM ${ref("dwh_product_enriched")}
+WHERE is_bio = TRUE
+
